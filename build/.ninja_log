@@ -1,0 +1,10 @@
+# ninja log v7
+12	382	7953542230473903	CMakeFiles/ascii-cam.dir/src/ascii_mapper.cpp.obj	6b0b881b00a7987c
+54	437	7953542230911852	CMakeFiles/ascii-cam.dir/src/timer.cpp.obj	a71ea08c474730e2
+24	446	7953542230600649	CMakeFiles/ascii-cam.dir/src/frame.cpp.obj	8566549912267a34
+30	453	7953542230600649	CMakeFiles/ascii-cam.dir/src/matrix_renderer.cpp.obj	5956e6b20fb4395f
+18	465	7953542230564568	CMakeFiles/ascii-cam.dir/src/camera.cpp.obj	258c4b67f53696d3
+46	475	7953542230834573	CMakeFiles/ascii-cam.dir/src/terminal.cpp.obj	5327f9e7806325d6
+38	484	7953542230772372	CMakeFiles/ascii-cam.dir/src/renderer.cpp.obj	4d3ed49a85299cfd
+5	6105	7953542230437899	CMakeFiles/ascii-cam.dir/main.cpp.obj	15d5a0e6084a05b7
+6109	6392	7953542291473405	ascii-cam.exe	a95ac262ee03e42a

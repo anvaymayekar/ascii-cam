@@ -1,0 +1,28 @@
+# Build output
+build/
+
+# Compiled binaries
+*.exe
+*.out
+*.o
+*.a
+*.dll
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+Makefile
+
+# IDE files
+.vscode/
+.idea/
+*.suo
+*.user
+
+# MSYS2 / MinGW artifacts
+*.d
+
+# OpenCV build (don't commit this, it's huge)
+/libs/
