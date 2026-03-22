@@ -1,6 +1,7 @@
 #include "camera.hpp"
 
-Camera::Camera(int device_id) : device_id(device_id) {}
+Camera::Camera(int device_id) : device_id(device_id) {
+}
 
 bool Camera::open() {
     cap.open(device_id);
@@ -23,6 +24,10 @@ bool Camera::capture(Frame &frame) {
     return true;
 }
 
-void Camera::close() { cap.release(); }
+void Camera::close() {
+    cap.release();
+}
 
-bool Camera::is_open() { return cap.isOpened(); }
+bool Camera::is_open() {
+    return cap.isOpened();
+}
