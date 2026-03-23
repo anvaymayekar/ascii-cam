@@ -1,3 +1,0 @@
-D:/Codes/projects/ascii-cam/build/CMakeFiles/ascii-cam.dir
-D:/Codes/projects/ascii-cam/build/CMakeFiles/edit_cache.dir
-D:/Codes/projects/ascii-cam/build/CMakeFiles/rebuild_cache.dir
