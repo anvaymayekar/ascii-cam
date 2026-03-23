@@ -1,16 +1,33 @@
-#include <iostream>
-#include <opencv2/opencv.hpp>
+#include <windows.h>
+
+#include <cstdio>
+
+#include "renderer.hpp"
+
+Renderer *g_renderer = nullptr;
+
+BOOL WINAPI handle_signal(DWORD signal) {
+    if (signal == CTRL_C_EVENT) {
+        if (g_renderer) { g_renderer->stop(); }
+        return TRUE;
+    }
+    return FALSE;
+}
 
 int main() {
-    std::cout << "OpenCV version: " << CV_VERSION << std::endl;
+    SetConsoleCtrlHandler(handle_signal, TRUE);
+    SetConsoleOutputCP(CP_UTF8);
 
-    cv::VideoCapture cap(0);
-    if (!cap.isOpened()) {
-        std::cerr << "Could not open camera!" << std::endl;
-        return -1;
+    Renderer renderer;
+    g_renderer = &renderer;
+
+    if (!renderer.init()) {
+        std::fprintf(stderr, "Failed to initialize renderer\n");
+        return 1;
     }
 
-    std::cout << "Camera opened successfully!" << std::endl;
-    cap.release();
+    renderer.run();
+    renderer.stop();
+
     return 0;
 }

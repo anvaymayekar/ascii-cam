@@ -1,31 +1,35 @@
 #include "ascii_mapper.hpp"
 
-#include <fstream>
-#include <stdexcept>
-
-static const std::string DEFAULT_CHARSET =
-    " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
+#include <cstdio>
 
 AsciiMapper::AsciiMapper() {
-    charset = DEFAULT_CHARSET;
+    charset = " .:-=+*#%@";
 }
 
-void AsciiMapper::load_charset(const std::string &path) {
-    std::ifstream file(path);
-    if (!file.is_open()) {
-        throw std::runtime_error("Could not open charset file: " + path);
+char AsciiMapper::map_brightness(uint8_t r, uint8_t g, uint8_t b) const {
+    uint8_t brightness = (uint8_t)(0.299 * r + 0.587 * g + 0.114 * b);
+    int index = brightness * (charset.size() - 1) / 255;
+    return charset[index];
+}
+
+std::string AsciiMapper::map_color(uint8_t r, uint8_t g, uint8_t b,
+                                   char c) const {
+    char buf[32];
+    std::snprintf(buf, sizeof(buf), "\033[38;2;%d;%d;%dm%c\033[0m", r, g, b, c);
+    return std::string(buf);
+}
+
+std::string AsciiMapper::map_frame(const Frame &frame) const {
+    std::string output;
+    output.reserve(frame.width * frame.height * 20);
+
+    for (int row = 0; row < frame.height; row++) {
+        for (int col = 0; col < frame.width; col++) {
+            const Pixel &p = frame.at(row, col);
+            char c = map_brightness(p.r, p.g, p.b);
+            output += map_color(p.r, p.g, p.b, c);
+        }
+        output += '\n';
     }
-    std::getline(file, charset);
-}
-
-float AsciiMapper::luminance(const Pixel &pixel) const {
-    return (0.2126f * pixel.r + 0.7152f * pixel.g + 0.0722f * pixel.b) / 255.0f;
-}
-
-AsciiChar AsciiMapper::map(const Pixel &pixel, bool is_edge) const {
-    if (is_edge) { return {'@', pixel.r, pixel.g, pixel.b}; }
-
-    float lum = luminance(pixel);
-    int index = static_cast<int>(lum * (charset.size() - 1));
-    return {charset[index], pixel.r, pixel.g, pixel.b};
+    return output;
 }
