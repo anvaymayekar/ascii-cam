@@ -259,8 +259,6 @@ Exit with `Ctrl+C` — the signal handler cleanly stops the camera and restores 
 
 > ⚠️ **Note:** Matrix mode and terminal control currently only work on Windows. Linux/macOS support is planned.
 
-````
-
 Exit with `Ctrl+C` — the signal handler cleanly stops the camera and restores the terminal.
 
 ---
@@ -285,7 +283,7 @@ file(GLOB SOURCES "src/*.cpp")
 
 add_executable(ascii-cam main.cpp ${SOURCES})
 target_link_libraries(ascii-cam ${OpenCV_LIBS})
-````
+```
 
 ---
 
