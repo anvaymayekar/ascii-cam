@@ -26,7 +26,7 @@ struct MatrixRenderer {
     std::vector<std::vector<int>> trail_age;
     std::vector<std::vector<char>> trail_char;
 
-    MatrixRenderer();
+    MatrixRenderer(const std::string &video_path = "");
     bool init();
     void run();
     void stop();

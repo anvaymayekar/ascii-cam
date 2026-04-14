@@ -1,4 +1,6 @@
 #pragma once
+#include <string>
+
 #include "ascii_mapper.hpp"
 #include "camera.hpp"
 #include "config.hpp"
@@ -14,7 +16,7 @@ struct Renderer {
     Timer timer;
     bool running;
 
-    Renderer();
+    Renderer(const std::string &video_path = "");
     bool init();
     void run();
     void stop();

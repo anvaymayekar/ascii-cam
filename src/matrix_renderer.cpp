@@ -7,8 +7,11 @@
 static const int MAX_TRAIL = 16;
 static const int MIN_TRAIL = 6;
 
-MatrixRenderer::MatrixRenderer()
-    : frame(80, 24), timer(Config::DEFAULT_FPS), running(false) {
+MatrixRenderer::MatrixRenderer(const std::string &video_path)
+    : camera(video_path.empty() ? Camera(0) : Camera(video_path)),
+      frame(80, 24),
+      timer(Config::DEFAULT_FPS),
+      running(false) {
     std::srand((unsigned)std::time(nullptr));
 }
 

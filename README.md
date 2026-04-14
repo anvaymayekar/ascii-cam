@@ -19,6 +19,8 @@ Real-time ASCII art renderer from webcam feed — live camera output converted t
 > ⚡ **FPS-Capped Pipeline** — A `Timer` struct caps the render loop to a configurable target FPS using `std::chrono::steady_clock`, preventing CPU burn on fast machines.
 >
 > 🧱 **Zero External Dependencies Beyond OpenCV** — No ncurses, no SDL, no third-party terminal libraries. Windows Console API for terminal control, OpenCV for camera capture.
+>
+> 🎬 **Local Video File Support** — Pass any local video file via `--video <path>` and render it as ASCII art in real time. Videos loop automatically when they end. Compatible with both normal and matrix modes across all supported formats — MP4, AVI, MKV, MOV and more via OpenCV's backend.
 
 ---
 
@@ -221,13 +223,43 @@ ninja
 
 ## ▶️ Running
 
+**Windows:**
+
 ```bash
-# Normal ASCII color mode
+# Normal ASCII color mode — live camera
+.\ascii-cam.exe
+
+# Local video file
+.\ascii-cam.exe --video "D:\myvideo.mp4"
+
+# Matrix rain mode — live camera
+.\ascii-cam.exe --matrix
+
+# Matrix rain mode — video file
+.\ascii-cam.exe --matrix --video "D:\myvideo.mp4"
+```
+
+**macOS / Linux:**
+
+```bash
+# Normal ASCII color mode — live camera
 ./ascii-cam
 
-# Matrix rain mode
+# Local video file
+./ascii-cam --video "/home/user/myvideo.mp4"
+
+# Matrix rain mode — live camera
 ./ascii-cam --matrix
+
+# Matrix rain mode — video file
+./ascii-cam --matrix --video "/home/user/myvideo.mp4"
 ```
+
+Exit with `Ctrl+C` — the signal handler cleanly stops the camera and restores the terminal.
+
+> ⚠️ **Note:** Matrix mode and terminal control currently only work on Windows. Linux/macOS support is planned.
+
+````
 
 Exit with `Ctrl+C` — the signal handler cleanly stops the camera and restores the terminal.
 
@@ -253,7 +285,7 @@ file(GLOB SOURCES "src/*.cpp")
 
 add_executable(ascii-cam main.cpp ${SOURCES})
 target_link_libraries(ascii-cam ${OpenCV_LIBS})
-```
+````
 
 ---
 

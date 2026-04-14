@@ -2,6 +2,7 @@
 
 #include <cstdio>
 #include <cstring>
+#include <string>
 
 #include "matrix_renderer.hpp"
 #include "renderer.hpp"
@@ -22,10 +23,18 @@ int main(int argc, char *argv[]) {
     SetConsoleCtrlHandler(handle_signal, TRUE);
     SetConsoleOutputCP(CP_UTF8);
 
-    bool matrix_mode = (argc > 1 && std::strcmp(argv[1], "--matrix") == 0);
+    bool matrix_mode = false;
+    std::string video_path = "";
+
+    for (int i = 1; i < argc; i++) {
+        if (std::strcmp(argv[i], "--matrix") == 0)
+            matrix_mode = true;
+        else if (std::strcmp(argv[i], "--video") == 0 && i + 1 < argc)
+            video_path = argv[++i];
+    }
 
     if (matrix_mode) {
-        MatrixRenderer renderer;
+        MatrixRenderer renderer(video_path);
         g_matrix_renderer = &renderer;
         if (!renderer.init()) {
             std::fprintf(stderr, "Failed to initialize matrix renderer\n");
@@ -34,7 +43,7 @@ int main(int argc, char *argv[]) {
         renderer.run();
         renderer.stop();
     } else {
-        Renderer renderer;
+        Renderer renderer(video_path);
         g_renderer = &renderer;
         if (!renderer.init()) {
             std::fprintf(stderr, "Failed to initialize renderer\n");

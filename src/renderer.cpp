@@ -2,8 +2,11 @@
 
 #include <cstdio>
 
-Renderer::Renderer()
-    : frame(80, 24), timer(Config::DEFAULT_FPS), running(false) {
+Renderer::Renderer(const std::string &video_path)
+    : camera(video_path.empty() ? Camera(0) : Camera(video_path)),
+      frame(80, 24),
+      timer(Config::DEFAULT_FPS),
+      running(false) {
 }
 
 bool Renderer::init() {
